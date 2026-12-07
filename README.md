@@ -3,10 +3,13 @@
 Online flipbook of the CONTEST Laboratory technical report (ACI 306R-10 assessment).
 
 - `index.html` – the flipbook viewer (static, no build step)
-- `pages/` – page images rendered from the PDF at 150 dpi
-- `thumbs/` – page thumbnails
+- `pages/en`, `pages/sq` – English and Albanian page images rendered from the PDFs at 150 dpi
+- `thumbs/en`, `thumbs/sq` – page thumbnails
 - `vendor/page-flip.browser.js` – [StPageFlip](https://github.com/Nodlik/StPageFlip) v2.0.7 (MIT)
 
-The PDF itself is not published. To update with a new PDF, re-render the pages
-(`pdftoppm -r 150 -jpeg report.pdf pages/page` and `pdftoppm -r 24 -jpeg report.pdf thumbs/thumb`)
+The viewer has an EN | SQ language switch (also `?lang=en` / `?lang=sq` in the link) and a
+synthesised page-turn sound with a mute button. The PDFs themselves are not published.
+
+To update with a new PDF, re-render the pages for each language, e.g.
+`pdftoppm -r 150 -jpeg report-sq.pdf pages/sq/page` and `pdftoppm -r 24 -jpeg report-sq.pdf thumbs/sq/thumb`.
 and set `N` in `index.html` to the new page count.
