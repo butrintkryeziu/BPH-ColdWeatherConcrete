@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CUSUM Report – GLOWING STAR C30/37</title>
+<meta name="description" content="CONTEST Laboratory report: conformity of C30/37 concrete for GLOWING STAR to SK EN 206 with CUSUM control charts, 28-day results 06.2025 – 10.2026.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CUSUM Report – GLOWING STAR C30/37">
+<meta property="og:description" content="Concrete conformity to SK EN 206 · CUSUM · 28-day results 06.2025 – 10.2026 · CONTEST Laboratory">
+<meta property="og:image" content="https://cusum-glowing-star-c30-37.netlify.app/pages/en/page-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a6b'/%3E%3Cpath d='M9 7h11l4 4v14H9z' fill='%23fff'/%3E%3Cpath d='M12 15h9M12 19h9M12 23h6' stroke='%231e3a6b' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#1b2230; --bg2:#252e40; --ink:#eef1f6; --muted:#9aa6ba;
+    --accent:#4f8cff; --brand:#1e3a6b; --btn:#2c3750; --btn-h:#38466a;
+    --bar-h:56px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:radial-gradient(ellipse at 50% 35%,#2a3550 0%,var(--bg) 70%);color:var(--ink);
+    font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+  button,a.btn{font:inherit;color:inherit}
+  .top{height:var(--bar-h);display:flex;align-items:center;gap:12px;padding:0 16px;
+    background:rgba(15,20,30,.55);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .top .logo{width:30px;height:30px;border-radius:7px;background:var(--brand);display:grid;place-items:center;flex:none}
+  .top h1{font-size:15px;font-weight:600;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top .titles{min-width:0;flex:1}
+  .top .actions{display:flex;gap:6px;flex:none}
+  .btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:0;
+    background:var(--btn);cursor:pointer;text-decoration:none;transition:background .15s}
+  .btn:hover{background:var(--btn-h)}
+  .btn:focus-visible,.nav:focus-visible,.thumb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn.icon{padding:0;width:36px;justify-content:center}
+  .stage{position:relative;height:calc(100% - var(--bar-h) - 64px);display:flex;align-items:center;justify-content:center;padding:18px 64px}
+  #book{margin:0 auto}
+  .page{background:#fff;overflow:hidden}
+  .page img{width:100%;height:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;
+    background:rgba(255,255,255,.1);cursor:pointer;display:grid;place-items:center;transition:background .15s,opacity .15s;z-index:5}
+  .nav:hover{background:rgba(255,255,255,.2)}
+  .nav:disabled{opacity:.25;cursor:default}
+  .nav svg{width:24px;height:24px}
+  .nav.prev{left:12px}.nav.next{right:12px}
+  .bottom{height:64px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px}
+  .counter{min-width:110px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+  .counter b{color:var(--ink);font-weight:600}
+  .hint{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:12px;color:var(--muted);opacity:.8;pointer-events:none;transition:opacity .6s}
+  /* thumbnails drawer */
+  .drawer{position:fixed;left:0;right:0;bottom:0;background:rgba(15,20,30,.94);backdrop-filter:blur(10px);
+    border-top:1px solid rgba(255,255,255,.08);padding:14px 16px 18px;transform:translateY(100%);transition:transform .25s ease;z-index:20}
+  .drawer.open{transform:none}
+  .drawer .row{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 6px;justify-content:safe center}
+  .thumb{flex:none;border:2px solid transparent;border-radius:4px;padding:0;background:none;cursor:pointer;text-align:center;color:var(--muted);font-size:11px}
+  .thumb img{display:block;width:84px;height:119px;object-fit:cover;border-radius:2px;background:#fff}
+  .thumb.active{border-color:var(--accent);color:var(--ink)}
+  .thumb span{display:block;padding-top:3px}
+  .lang{display:flex;background:var(--btn);border-radius:8px;padding:3px;height:36px}
+  .lang button{border:0;background:none;color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.04em;padding:0 10px;border-radius:6px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .lang button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  #btnSound .off{display:none} #btnSound.muted .on{display:none} #btnSound.muted .off{display:block} #btnSound.muted{color:var(--muted)}
+  /* zoom viewer */
+  .zoom{position:fixed;inset:0;background:rgba(8,11,18,.96);z-index:30;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+  .zoom.open{display:block}
+  .zoom img{display:block;margin:0 auto;width:min(1654px,100%);height:auto;background:#fff}
+  .zoom .close{position:fixed;top:12px;right:16px;z-index:31}
+  .zoom .zbar{position:fixed;top:12px;left:16px;z-index:31;display:flex;gap:6px}
+  .zoom .pad{padding:64px 12px 24px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+  @media (max-width:700px){
+    .stage{padding:10px 8px}
+    .nav{display:none}
+    .top .sub,.lbl{display:none}
+    .top{padding:0 10px}
+    .top .logo{display:none}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5v13c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 5.5v13"/></svg>
+  </div>
+  <div class="titles">
+    <h1 data-t="title">CUSUM Report – GLOWING STAR C30/37</h1>
+    <div class="sub" data-t="sub">Concrete conformity to SK EN 206 · 28-day results 06.2025 – 10.2026 · CONTEST Laboratory Sh.p.k. · 09.12.2026</div>
+  </div>
+  <div class="actions">
+    <div class="lang" role="group" aria-label="Language / Gjuha">
+      <button type="button" data-lang="en" lang="en" title="English">EN</button>
+      <button type="button" data-lang="sq" lang="sq" title="Shqip">SQ</button>
+    </div>
+    <button class="btn icon" id="btnSound" aria-pressed="true">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <button class="btn icon" id="btnZoom">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
+    </button>
+    <button class="btn icon" id="btnFull">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="loading" id="loading" data-t="loading">Loading report…</div>
+  <button class="nav prev" id="prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="book"></div>
+  <button class="nav next" id="next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="hint" id="hint"></div>
+</main>
+
+<footer class="bottom">
+  <button class="btn icon" id="first"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 5l-7 7 7 7M6 5v14"/></svg></button>
+  <button class="btn icon" id="prev2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="counter" aria-live="polite" id="counter"></div>
+  <button class="btn icon" id="next2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="btn icon" id="last"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 5l7 7-7 7M18 5v14"/></svg></button>
+  <button class="btn" id="btnPages" aria-expanded="false" aria-controls="drawer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg><span class="lbl" data-t="pagesBtn">Pages</span>
+  </button>
+</footer>
+
+<div class="drawer" id="drawer"><div class="row" id="thumbs"></div></div>
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true">
+  <div class="zbar">
+    <button class="btn icon" id="zPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="btn icon" id="zNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <button class="btn close" id="zClose" data-t="close">✕ Close</button>
+  <div class="pad"><img id="zImg" alt=""></div>
+</div>
+
+<p class="sr" data-t="sr">This page shows the report as a browsable flipbook.</p>
+
+<script src="vendor/page-flip.browser.js"></script>
+<script>
+(function(){
+  var N = 14, W = 1654, H = 2339;
+  var $ = function(id){ return document.getElementById(id); };
+  var stage = $('stage'), counter = $('counter'), thumbs = $('thumbs'), drawer = $('drawer');
+  var zoom = $('zoom'), zImg = $('zImg');
+  var zoomIdx = 0, pf = null, book = $('book');
+  var touch = matchMedia('(pointer:coarse)').matches;
+
+  /* ---------- translations ---------- */
+  var T = {
+    en: {
+      title: 'CUSUM Report – GLOWING STAR C30/37',
+      sub: 'Concrete conformity to SK EN 206 · 28-day results 06.2025 – 10.2026 · CONTEST Laboratory Sh.p.k. · 09.12.2026',
+      loading: 'Loading report…', pagesBtn: 'Pages', close: '✕ Close',
+      sr: 'This page shows the report as a browsable flipbook.',
+      hint: 'Drag a page corner, click the page edges, or use ← → keys',
+      hintTouch: 'Swipe or tap the page edges to turn pages',
+      page: 'Page', pages: 'Pages', of: '/',
+      first: 'First page', last: 'Last page', prev: 'Previous page', next: 'Next page',
+      zoom: 'Zoom current page (Z)', full: 'Full screen (F)', all: 'All pages (P)',
+      soundOn: 'Page sound on (S)', soundOff: 'Page sound off (S)',
+      goto: 'Go to page ', zoomed: 'Zoomed page', closeZoom: 'Close zoom'
+    },
+    sq: {
+      title: 'Raport CUSUM – GLOWING STAR C30/37',
+      sub: 'Konformiteti i betonit sipas SK EN 206 · Rezultatet 28-ditore 06.2025 – 10.2026 · CONTEST Laboratory Sh.p.k. · 09.12.2026',
+      loading: 'Duke ngarkuar raportin…', pagesBtn: 'Faqet', close: '✕ Mbyll',
+      sr: 'Kjo faqe e shfaq raportin si libër që shfletohet.',
+      hint: 'Tërhiqni cepin e faqes, klikoni anët e faqes ose përdorni tastet ← →',
+      hintTouch: 'Rrëshqitni ose prekni anët e faqes për ta kthyer faqen',
+      page: 'Faqja', pages: 'Faqet', of: '/',
+      first: 'Faqja e parë', last: 'Faqja e fundit', prev: 'Faqja e mëparshme', next: 'Faqja tjetër',
+      zoom: 'Zmadho faqen (Z)', full: 'Ekran i plotë (F)', all: 'Të gjitha faqet (P)',
+      soundOn: 'Zëri i faqeve: ndezur (S)', soundOff: 'Zëri i faqeve: fikur (S)',
+      goto: 'Shko te faqja ', zoomed: 'Faqja e zmadhuar', closeZoom: 'Mbyll zmadhimin'
+    }
+  };
+  function pick(){
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q && T[q]) return q;
+    try { var s = localStorage.getItem('fb-lang'); if (s && T[s]) return s; } catch(e) {}
+    return /^sq\b/i.test(navigator.language || '') ? 'sq' : 'en';
+  }
+  var lang = pick();
+  function t(k){ return T[lang][k]; }
+  function label(id, k){ var el = $(id); el.title = t(k); el.setAttribute('aria-label', t(k).replace(/ \(.\)$/, '')); }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.title = t('title');
+    document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.dataset.t); });
+    $('hint').textContent = touch ? t('hintTouch') : t('hint');
+    label('first','first'); label('last','last'); label('prev','prev'); label('prev2','prev'); label('zPrev','prev');
+    label('next','next'); label('next2','next'); label('zNext','next');
+    label('btnZoom','zoom'); label('btnFull','full'); label('btnPages','all');
+    $('zClose').setAttribute('aria-label', t('closeZoom'));
+    zoom.setAttribute('aria-label', t('zoomed'));
+    drawer.setAttribute('aria-label', t('all').replace(/ \(.\)$/, ''));
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang === lang); });
+    soundUI();
+    var u = new URL(location.href); u.searchParams.set('lang', lang);
+    try { history.replaceState(null, '', u); } catch(e) {}
+  }
+
+  /* ---------- page-turn sound (synthesised, no audio file) ---------- */
+  var ctx = null, soundOn = true;
+  try { soundOn = localStorage.getItem('fb-sound') !== 'off'; } catch(e) {}
+  function audio(){
+    if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = new AC(); }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){ window.addEventListener(ev, audio, { once: true, passive: true }); });
+  var lastSound = 0;
+  function flipSound(){
+    if (!soundOn) return;
+    var now = Date.now(); if (now - lastSound < 250) return; lastSound = now;
+    var ac = audio(); if (!ac) return;
+    var t0 = ac.currentTime, dur = 0.42;
+    // paper rustle: shaped noise swept through a band-pass filter
+    var len = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+    var last = 0;
+    for (var i = 0; i < len; i++) {
+      var white = Math.random() * 2 - 1;
+      last = (last + 0.06 * white) / 1.06;             // soften (brownish noise)
+      var grain = Math.random() < 0.012 ? (Math.random() * 2 - 1) * 0.9 : 0; // paper crackle
+      d[i] = last * 3.2 + white * 0.18 + grain;
+    }
+    var src = ac.createBufferSource(); src.buffer = buf;
+    var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+    bp.frequency.setValueAtTime(900, t0);
+    bp.frequency.exponentialRampToValueAtTime(3800, t0 + dur * 0.55);
+    bp.frequency.exponentialRampToValueAtTime(1400, t0 + dur);
+    var hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 250;
+    var g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.55, t0 + 0.06);
+    g.gain.exponentialRampToValueAtTime(0.28, t0 + dur * 0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(ac.destination);
+    src.start(t0); src.stop(t0 + dur + 0.02);
+    // soft landing "flap" as the page settles
+    var o = ac.createOscillator(), og = ac.createGain(), lp = ac.createBiquadFilter();
+    o.type = 'triangle'; o.frequency.setValueAtTime(140, t0 + dur * 0.78); o.frequency.exponentialRampToValueAtTime(60, t0 + dur + 0.08);
+    lp.type = 'lowpass'; lp.frequency.value = 400;
+    og.gain.setValueAtTime(0.0001, t0 + dur * 0.78);
+    og.gain.exponentialRampToValueAtTime(0.22, t0 + dur * 0.82);
+    og.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.1);
+    o.connect(lp); lp.connect(og); og.connect(ac.destination);
+    o.start(t0 + dur * 0.78); o.stop(t0 + dur + 0.12);
+  }
+  function soundUI(){
+    var b = $('btnSound');
+    b.setAttribute('aria-pressed', soundOn);
+    b.classList.toggle('muted', !soundOn);
+    b.title = soundOn ? t('soundOn') : t('soundOff');
+    b.setAttribute('aria-label', b.title.replace(/ \(.\)$/, ''));
+  }
+  $('btnSound').onclick = function(){
+    soundOn = !soundOn;
+    try { localStorage.setItem('fb-sound', soundOn ? 'on' : 'off'); } catch(e) {}
+    soundUI(); if (soundOn) flipSound();
+  };
+
+  /* ---------- book ---------- */
+  function makePages(){
+    book.innerHTML = '';
+    thumbs.innerHTML = '';
+    for (var i = 1; i <= N; i++) {
+      var d = document.createElement('div');
+      d.className = 'page';
+      if (i === 1 || i === N) d.setAttribute('data-density', 'hard');
+      var im = document.createElement('img');
+      im.src = 'pages/' + lang + '/page-' + i + '.jpg';
+      im.alt = t('page') + ' ' + i;
+      im.decoding = 'async';
+      d.appendChild(im);
+      book.appendChild(d);
+
+      var b = document.createElement('button');
+      b.className = 'thumb'; b.dataset.i = i - 1;
+      b.setAttribute('aria-label', t('goto') + i);
+      b.innerHTML = '<img src="thumbs/' + lang + '/thumb-' + i + '.jpg" alt="" loading="lazy"><span>' + i + '</span>';
+      thumbs.appendChild(b);
+    }
+  }
+
+  function sizeBook(){
+    var cs = getComputedStyle(stage);
+    var aw = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 12;
+    var portrait = aw < 700 || aw / ah < 1.05;
+    var pw = portrait ? aw : aw / 2;
+    var ph = pw * H / W;
+    if (ph > ah) { ph = ah; pw = ph * W / H; }
+    return { w: Math.floor(pw), h: Math.floor(ph), portrait: portrait };
+  }
+
+  function build(startPage){
+    if (pf) {
+      pf.destroy();
+      book = document.createElement('div'); book.id = 'book';
+      stage.insertBefore(book, $('next'));
+    }
+    makePages();
+    var s = sizeBook();
+    book.style.width = (s.portrait ? s.w : s.w * 2) + 'px';
+    book.style.height = s.h + 'px';
+    pf = new St.PageFlip(book, {
+      width: s.w, height: s.h, size: 'fixed',
+      showCover: true, usePortrait: s.portrait, autoSize: false,
+      maxShadowOpacity: 0.45, mobileScrollSupport: false,
+      flippingTime: 700, startPage: startPage || 0, drawShadow: true
+    });
+    pf.loadFromHTML(book.querySelectorAll('.page'));
+    pf.on('flip', update);
+    pf.on('changeOrientation', update);
+    pf.on('changeState', function(e){ if (e.data === 'flipping') flipSound(); });
+    $('loading').style.display = 'none';
+    update();
+  }
+
+  function current(){ return pf ? pf.getCurrentPageIndex() : 0; }
+  function spread(){ return pf.getOrientation() === 'landscape'; }
+  function canNext(){
+    var c = current();
+    if (!spread()) return c < N - 1;
+    // with a single cover page, spreads start at odd indexes: 0 | 1-2 | 3-4 | 5-6 | 7-8
+    return c < (N % 2 ? N - 2 : N - 1);
+  }
+
+  function update(){
+    var c = current(), sp = spread();
+    if (sp && c > 0 && c < N - 1) {
+      var a = c % 2 === 1 ? c : c - 1;
+      counter.innerHTML = t('pages') + ' <b>' + (a + 1) + '–' + Math.min(a + 2, N) + '</b> / ' + N;
+    } else {
+      counter.innerHTML = t('page') + ' <b>' + (c + 1) + '</b> / ' + N;
+    }
+    ['prev','prev2','first'].forEach(function(id){ $(id).disabled = c === 0; });
+    ['next','next2','last'].forEach(function(id){ $(id).disabled = !canNext(); });
+    Array.prototype.forEach.call(thumbs.children, function(b, i){
+      b.classList.toggle('active', i === c || (sp && c > 0 && i === (c % 2 ? c + 1 : c - 1)));
+    });
+    try { history.replaceState(null, '', location.pathname + location.search + '#p' + (c + 1)); } catch(e) {}
+  }
+
+  function jump(i){ var c = current(); pf.turnToPage(i); if (i !== c) flipSound(); update(); }
+  function next(){ pf.flipNext(); }
+  function prev(){ pf.flipPrev(); }
+
+  $('next').onclick = next; $('next2').onclick = next;
+  $('prev').onclick = prev; $('prev2').onclick = prev;
+  $('first').onclick = function(){ jump(0); };
+  $('last').onclick = function(){ jump(N - 1); };
+
+  function setLang(l){
+    if (l === lang || !T[l]) return;
+    lang = l;
+    try { localStorage.setItem('fb-lang', l); } catch(e) {}
+    applyLang();
+    build(current());
+    if (zoom.classList.contains('open')) openZoom(zoomIdx);
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.onclick = function(){ setLang(b.dataset.lang); }; });
+
+  var btnPages = $('btnPages');
+  function toggleDrawer(force){
+    var open = force === undefined ? !drawer.classList.contains('open') : force;
+    drawer.classList.toggle('open', open);
+    btnPages.setAttribute('aria-expanded', open);
+  }
+  btnPages.onclick = function(){ toggleDrawer(); };
+  thumbs.addEventListener('click', function(e){
+    var b = e.target.closest('.thumb'); if (!b) return;
+    jump(+b.dataset.i); toggleDrawer(false);
+  });
+
+  function openZoom(i){
+    zoomIdx = i === undefined ? current() : i;
+    zImg.src = 'pages/' + lang + '/page-' + (zoomIdx + 1) + '.jpg';
+    zImg.alt = t('page') + ' ' + (zoomIdx + 1);
+    zoom.classList.add('open'); zoom.scrollTop = 0;
+    $('zClose').focus();
+  }
+  function closeZoom(){ zoom.classList.remove('open'); }
+  $('btnZoom').onclick = function(){ openZoom(); };
+  $('zClose').onclick = closeZoom;
+  $('zPrev').onclick = function(){ if (zoomIdx > 0) { flipSound(); openZoom(zoomIdx - 1); } };
+  $('zNext').onclick = function(){ if (zoomIdx < N - 1) { flipSound(); openZoom(zoomIdx + 1); } };
+  stage.addEventListener('dblclick', function(e){ if (e.target.closest('#book')) openZoom(); });
+
+  $('btnFull').onclick = function(){
+    var el = document.documentElement;
+    if (!document.fullscreenElement) { (el.requestFullscreen || el.webkitRequestFullscreen || function(){}).call(el); }
+    else { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  };
+
+  document.addEventListener('keydown', function(e){
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (zoom.classList.contains('open')) {
+      if (e.key === 'Escape') closeZoom();
+      else if (e.key === 'ArrowRight') $('zNext').click();
+      else if (e.key === 'ArrowLeft') $('zPrev').click();
+      return;
+    }
+    var k = e.key.toLowerCase();
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') next();
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
+    else if (e.key === 'Home') $('first').click();
+    else if (e.key === 'End') $('last').click();
+    else if (e.key === 'Escape') toggleDrawer(false);
+    else if (k === 'f') $('btnFull').click();
+    else if (k === 'z') openZoom();
+    else if (k === 'p') toggleDrawer();
+    else if (k === 's') $('btnSound').click();
+  });
+
+  applyLang();
+  var m = /^#p(\d+)$/.exec(location.hash);
+  build(m ? Math.max(0, Math.min(N - 1, +m[1] - 1)) : 0);
+
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ build(current()); }, 200); });
+  setTimeout(function(){ $('hint').style.opacity = 0; }, 6000);
+})();
+</script>
+</body>
+</html>
